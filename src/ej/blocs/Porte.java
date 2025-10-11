@@ -1,12 +1,12 @@
 package ej.blocs;
 
+import java.util.function.Predicate;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import ej.exceptions.IllegalBlocException;
 import ej.exceptions.PorteVerrouilleException;
-
-import java.util.function.Predicate;
 
 public class Porte extends Bloc {
 	
@@ -32,15 +32,14 @@ public class Porte extends Bloc {
 			verrouillee = true;
 		}
 	}
-    String cleSecrete = "#secret123";
-    public void forceSerrure(Predicate<String> fonction){
-        if(this.verrouillee){
-            if(fonction.test(cleSecrete)){
-                this.verrouillee = false;
-            }
-
-        }
-        System.out.println(this.verrouillee);
-    }
-
+	
+	public void forcerSerrure(Predicate<String> fonction) {
+		String cleSecrete = "#secret123";
+		if(this.verrouillee) {
+			if(fonction.test(cleSecrete)) {
+				this.verrouillee = false;
+			} 
+		}
+	}
+	
 }
